@@ -171,6 +171,54 @@
                 @endif
             </div>
 
+            <!-- Laporan Donasi Section -->
+            <section id="laporan" class="py-5 bg-light">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 mx-auto text-center">
+                            <h2 class="h1 fw-bold mb-4">Laporan Donasi</h2>
+                            <p class="lead mb-4">Transparansi adalah komitmen kami. Anda bisa melihat dan mengunduh laporan
+                                donasi.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-striped shadow-sm">
+                            <thead class="table-accent text-white">
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama Donatur</th>
+                                    <th>Jumlah</th>
+                                    <th>Tanggal</th>
+                                    <th>Keterangan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($donations as $index => $donation)
+                                    <tr>
+                                        <td>{{ $index + 1 }}</td>
+                                        <td>{{ $donation->donor_name }}</td>
+                                        <td>Rp {{ number_format($donation->amount, 0, ',', '.') }}</td>
+                                        <td>{{ $donation->date->format('d M Y') }}</td>
+                                        <td>{{ $donation->note }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        {{-- <a href="{{ route('donations.export.excel') }}" class="btn btn-success me-2">
+                            <i class="fas fa-file-excel me-2"></i>Download Excel
+                        </a>
+                        <a href="{{ route('donations.export.pdf') }}" class="btn btn-danger">
+                            <i class="fas fa-file-pdf me-2"></i>Download PDF
+                        </a> --}}
+                    </div>
+                </div>
+            </section>
+
+
             <!-- Kontak Section -->
             <section id="kontak" class="py-5">
                 <div class="container">
